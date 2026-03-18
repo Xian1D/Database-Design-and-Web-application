@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSCB20 A2</title>
+
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+
+  <header>
+    <div class="header-container">
+
+        <input type="checkbox" id="menu-toggle-checkbox" class="menu-toggle-checkbox">
+        <label for="menu-toggle-checkbox" class="menu-toggle-label">
+            <img src="{{ url_for('static', filename='images/kisspng-hamburger-button-computer-icons-menu-user-interfac-5c0252cad28b76.4907960615436561388624.png') }}" alt="Menu">
+        </label>
+
+
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/04/Utoronto_coa.svg" alt="UofT Logo" class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/UofT_Wordmark.png" alt="UofT Wordmark" class="wordmark">
+        </div>
+
+        <div class="nav-container">
+            <div class="nav-left">
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li>
+                        <a href="{{ url_for('static', filename='images/CSCB20 Winter 2025 Syllabus-1.pdf') }}" target="_blank">
+                          Syllabus
+                        </a>
+                      </li>
+                      
+                    <li><a href="{{ url_for('assignments') }}">Assignments</a></li>
+                    <li><a href="{{ url_for('labs') }}">Labs</a></li>
+                    <li><a href="{{ url_for('lec') }}">Lecture Notes</a></li>
+                    <li><a href="https://piazza.com/class">Piazza</a></li>
+                    <li><a href="https://markus2.utsc.utoronto.ca/">Markus</a></li>
+                    {% if session.get('user_type') == 'student' %}
+                        <li><a href="{{ url_for('student_dashboard') }}">Dashboard</a></li>
+                    {% elif session.get('user_type') == 'instructor' %}
+                        <li><a href="{{ url_for('instructor_dashboard') }}">Dashboard</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('course_team_resources') }}">Course Team & Resources</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+  <main>
+
+    <div class="content-box">
+        <h1>Welcome to CSCB20 - Introduction to Databases and Web Applications</h1>
+        <p>
+            This course provides a hands-on introduction to databases and web application development. 
+            You will gain both theoretical knowledge and practical skills to build a solid foundation in these areas.
+        </p>
+    </div>
+
+
+    <div class="content-box">
+        <h2>What You’ll Learn:</h2>
+        <ul>
+            <li><strong>Databases:</strong>
+                <ul>
+                    <li>Key terminology and practical applications</li>
+                    <li>Creating, querying, and updating databases</li>
+                    <li>Designing databases using the entity-relationship model</li>
+                </ul>
+            </li>
+            <li><strong>Web Development:</strong>
+                <ul>
+                    <li>Building static and interactive web documents</li>
+                    <li>Setting up web servers and generating dynamic, server-side content</li>
+                    <li>Developing web applications integrated with databases</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="content-box">
+        <h2>Contact Information</h2>
+        <p>
+            Purva is the course coordinator, which means that she deals with all administrative matters: missed work, problems with your grades, and TA issues.
+        </p>
+        <br>
+        <p>
+            <strong>Email: </strong>purva.gawde@utoronto.ca
+        </p>
+        <br>
+        <p>
+            <strong>Office Hours: </strong>
+            <ul>
+                <li>Location: IA 4056</li>
+                <li>Time: Monday 11:00 to 12:00</li>
+            </ul>
+        </p>
+        
+    </div>
+
+
+    <div class="content-box">
+        <h2>Accessibility Statement</h2>
+        <p>
+            Students with diverse learning styles and needs are welcome in this course. 
+            In particular, if you have a disability/health consideration that may require accommodations, 
+            please feel free to approach your instructor, course coordinator, and/or the <a href="https://www.utsc.utoronto.ca/ability/">AccessAbility Services Office </a>
+            as soon as possible. I will work with you and AccessAbility Services to ensure you can achieve 
+            your learning goals in this course. Enquiries are confidential.
+        </p>
+    </div>
+
+
+    <div class="content-box">
+        <h2>Diversity Statement</h2>
+        <p>
+            Diversity is central to who we are and what we do at the University of Toronto Scarborough. We believe it is vital to foster 
+            diversity in all facets of our campus culture. In this course, it is the responsibility of each and every one of us — the instructors, 
+            the teaching assistants, and, most importantly, the students — to provide a welcoming and supportive environment for all. 
+            If you have a concern, please feel free to approach your instructor/course coordinator, or the <a href="https://edio.utsc.utoronto.ca/">UTSC Equity & Diversity Office </a> 
+            as soon as possible. Enquiries are confidential.
+        </p>
+    </div>
+
+
+    <div class="content-box">
+        <h2>How The Course Is Run</h2>
+        <p>
+            Each week, we will meet twice, once for the lecture and once for the tutorial. 
+            Both lectures and tutorials will be in person and will not be recorded.
+        </p>
+        <br>
+        <p>
+            <strong>Coursework Breakdown</strong>
+        </p>
+        <ul>
+            <li><strong>Assignments (33%)</strong>
+                <ul>
+                    <li>Assignment 1: 8%</li>
+                    <li>Assignment 2: 10%</li>
+                    <li>Assignment 3: 15%</li>
+                </ul>
+            </li>
+            <li><strong>Mid-Term (25%)</strong>
+                <ul>
+                    <li>The mid-term exam will be held in-person during lecture time.</li>
+                    <li>Tentative Date: February 28</li>
+                    <li>Duration: 120 minutes</li>
+                </ul>
+            </li>
+            <li><strong>Tutorial Attendance (2%)</strong>
+                <ul>
+                    <li>Tutorials will include collaborative problem-solving and practical demonstrations of concepts covered in class.</li>
+                    <li>Attendance will be recorded, and you must attend at least 7 tutorials to earn these marks.</li>
+                    <li>Tutorials are not graded, and problems solved during tutorials are for practice only.</li>
+                    <li>If you are unable to attend a tutorial, please submit a valid reason.</li>
+                </ul>
+            </li>
+            <li><strong>Final Exam (40%)</strong>
+                <ul>
+                    <li>There will be one in-person final exam for the course.</li>
+                    <li><strong>Note: </strong>You must score at least 35% on the final exam to pass the course.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+
+
+    <div class="content-box">
+        <h2>Academic Integrity</h2>
+        <p>
+            All of the work you submit must be done by you, and your work must not be submitted by someone else. 
+            Plagiarism is academic fraud and is taken very seriously. The department uses software that compares programs 
+            for evidence of similar code. Please read the Rules and Regulations from the U of T Governing Council, 
+            especially the <a href="https://governingcouncil.utoronto.ca/secretariat/policies/code-behaviour-academic-matters-july-1-2019">Code of Behaviour on Academic Matters</a>.
+        </p>
+        <br>
+        <p>
+            Please also see the information for students from the <a href="https://governingcouncil.utoronto.ca/secretariat/policies/code-behaviour-academic-matters-july-1-2019">Office of Student Academic Integrity</a>.
+        </p>
+        <br>
+        <p>
+            Please don't copy. We want you to succeed and are here to help.
+        </p>
+        <br>
+        <p>
+            The simplest advice for avoiding plagiarism is:
+            <ul>
+                <li>
+                    Never look at another student’s assignment solution (except for your teammates, if collaboration is allowed). This includes solutions on paper, computer screens, 
+                    or any other medium. Similarly, never show your assignment solution to another student. This rule applies to all stages of your work, including drafts and incomplete 
+                    solutions.
+                </li>
+                <li>
+                    If you find code on the web that solves part or all of an assignment, do not use or submit any part of it. A large percentage of the academic offences in 
+                    CS involve students who have never met, and who just happened to find the same solution online. If you find a solution, someone else will too.
+                </li>
+                <li>
+                    Be very careful when engaging "tutoring services". In previous years, we had students suspended from the university as a result of submitting work 
+                    that was done with the "help" of such "tutors". When in doubt whether a tutoring company is offering real teaching or is helping students cheat, 
+                    do not hesitate to ask your instructor — we are here to help!
+                </li>
+            </ul>
+        </p>
+    </div>
+
+
+</main>
+
+<div class="page-transition">WELCOME TO CSCB20</div>
+
+
+
+
+
+  <footer>
+    <p>
+      <a href="https://web.cs.toronto.edu/" target="_blank">Faculty of Computer Science, University of Toronto</a>
+    </p>
+    <p class="site">Site design by Xianyi Du & Gequan Gong</p>
+
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor Dashboard - Remark Requests</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <input type="checkbox" id="menu-toggle-checkbox" class="menu-toggle-checkbox">
+      <label for="menu-toggle-checkbox" class="menu-toggle-label">
+          <img src="{{ url_for('static', filename='images/kisspng-hamburger-button-computer-icons-menu-user-interfac-5c0252cad28b76.4907960615436561388624.png') }}" alt="Menu">
+      </label>
+      <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/04/Utoronto_coa.svg" alt="UofT Logo" class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/UofT_Wordmark.png" alt="UofT Wordmark" class="wordmark">
+      </div>
+      <div class="nav-container">
+        <div class="nav-left">
+          <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('instructor_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('instructor_marks') }}">Enter Student Marks</a></li>
+            <li><a href="{{ url_for('instructor_feedback') }}">Feedback</a></li>
+            
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <div class="content-box">
+      <h1>Remark Requests</h1>
+      {% if remark_requests %}
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Assignment</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for request in remark_requests %}
+          <tr>
+            <td>{{ request.student_name }}</td>
+            <td>{{ request.assignment }}</td>
+            <td>{{ request.reason }}</td>
+            <td>{{ request.status }}</td>
+            <td>
+              <button type="button" onclick="dealRemark('{{ request.request_id }}')">
+                Deal
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No remark requests available.</p>
+      {% endif %}
+    </div>
+  </main>
+  
+  <footer>
+    <p>
+      <a href="https://web.cs.toronto.edu/" target="_blank">Faculty of Computer Science, University of Toronto</a>
+    </p>
+    <p class="site">Site design by Xianyi Du &amp; Gequan Gong</p>
+  </footer>
+
+  <form id="dealForm" method="POST" action="{{ url_for('update_remark') }}">
+    <input type="hidden" name="request_id" id="dealRequestId">
+    <input type="hidden" name="status" id="dealStatus">
+    <input type="hidden" name="score" id="dealScore">
+  </form>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script>
+    function dealRemark(rid) {
+      let choice = prompt("Enter 'approve' or 'reject':", "approve");
+      if (!choice) return;
+
+      choice = choice.toLowerCase();
+      if (choice !== "approve" && choice !== "reject") {
+        alert("Invalid input, must be 'approve' or 'reject'.");
+        return;
+      }
+      let newStatus = (choice === "approve") ? "Approved" : "Rejected";
+
+      let newScore = "";
+      if (newStatus === "Approved") {
+        newScore = prompt("Enter new score for this assignment:");
+        if (!newScore) {
+          return;
+        }
+      }
+
+      document.getElementById("dealRequestId").value = rid;
+      document.getElementById("dealStatus").value = newStatus;
+      document.getElementById("dealScore").value = newScore;
+      document.getElementById("dealForm").submit();
+    }
+  </script>
+
+</body>
+</html>

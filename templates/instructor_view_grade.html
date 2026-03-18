@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ category|capitalize }} Grades - Instructor View</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <input type="checkbox" id="menu-toggle-checkbox" class="menu-toggle-checkbox">
+      <label for="menu-toggle-checkbox" class="menu-toggle-label">
+          <img src="{{ url_for('static', filename='images/kisspng-hamburger-button-computer-icons-menu-user-interfac-5c0252cad28b76.4907960615436561388624.png') }}" alt="Menu">
+      </label>
+      <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/04/Utoronto_coa.svg" alt="UofT Logo" class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/UofT_Wordmark.png" alt="UofT Wordmark" class="wordmark">
+      </div>
+      <div class="nav-container">
+        <div class="nav-left">
+          <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('instructor_dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('instructor_marks') }}">Enter Student's Marks</a></li>
+            <li><a href="{{ url_for('instructor_feedback') }}">Feedback</a></li>
+            <li><a href="{{ url_for('instructor_remark_requests') }}">Remark Requests</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <div class="content-box">
+      <h1>{{ category|capitalize }} Grades for All Students</h1>
+      {% if student_marks %}
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Title</th>
+            <th>Score</th>
+            <th>Date</th>
+            <th>Remark Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for mark in student_marks %}
+          <tr>
+            <td>{{ mark.student_name }}</td>
+            <td>{{ mark.title }}</td>
+            <td>{{ mark.score }}</td>
+            <td>{{ mark.date_posted.strftime('%Y-%m-%d') }}</td>
+            <td>{{ mark.remark_status }}</td>
+            <td>
+              <script>
+                var remarkRequestsURL = "{{ url_for('instructor_remark_requests') }}";
+              </script>
+              <button onclick="window.location.href = remarkRequestsURL + '?mark_id={{ mark.id }}'">
+                Update
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No {{ category|capitalize }} grades available.</p>
+      {% endif %}
+      
+      <a href="{{ url_for('instructor_dashboard') }}" class="grade-button">Back to Dashboard</a>
+    </div>
+  </main>
+  
+  <footer>
+    <p>
+      <a href="https://web.cs.toronto.edu/" target="_blank">
+        Faculty of Computer Science, University of Toronto
+      </a>
+    </p>
+    <p class="site">Site design by Xianyi Du &amp; Gequan Gong</p>
+  </footer>
+  
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
